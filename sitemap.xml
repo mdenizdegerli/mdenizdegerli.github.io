@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yalnız src/lib/robots.ts ACIK_YOLLAR listesindeki sayfalar (robots.test.ts eşleşmeyi denetler). Tarih alanı bilerek yok. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://astroloji-orcin.vercel.app/</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/giris</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/kayit</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/gizlilik</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/kosullar</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/lisanslar</loc></url>
+  <url><loc>https://astroloji-orcin.vercel.app/hesap-silme</loc></url>
+</urlset>

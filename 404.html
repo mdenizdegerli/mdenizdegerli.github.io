@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Kayıtlı dil geçerliyse <html lang> ilk boyamadan önce ayarlanır (ekran okuyucu/çeviri araçları); uygulama açılınca I18nProvider aynı değeri yönetir. -->
+    <script>try{var l=localStorage.getItem('astro.locale');if(l&&/^(tr|en|de|fr|es|ru|pt|it|az)$/.test(l))document.documentElement.lang=l}catch(e){}</script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover: sayfa çentik/Dynamic Island arkasına da uzanır; boşluklar uygulama içinde güvenli alanla verilir.
+         Yakınlaştırma KAPALI (Patron kararı): maximum-scale=1 + user-scalable=no, aşağıda touch-action ve iOS gesture* engeli.
+         Telafi: Ayarlar > Görünüm > Yazı boyutu (en büyük basamak 1.5x). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Astroia</title>
+    <!-- Arama ve sosyal önizleme (bölüm 108). Özel ekranlarda robots etiketi uygulama içinde "noindex" yapılır (src/lib/robots.ts). -->
+    <meta name="description" content="Doğum haritan, canlı gökyüzü ve Ay günlüğün; hepsi cebinde." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Astroia" />
+    <meta property="og:title" content="Astroia" />
+    <meta property="og:description" content="Doğum haritan, canlı gökyüzü ve Ay günlüğün; hepsi cebinde." />
+    <meta property="og:image" content="https://astroloji-orcin.vercel.app/icon-512.png" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary" />
+    <!-- Yapılandırılmış veri (bölüm 108): yalnız ad, açıklama, kategori ve işletim sistemi; fiyat/puan/yorum YOK (uydurulmaz). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Astroia",
+        "description": "Doğum haritan, canlı gökyüzü ve Ay günlüğün; hepsi cebinde.",
+        "url": "https://astroloji-orcin.vercel.app/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web"
+      }
+    </script>
+
+    <!-- Ana ekrana eklenince Safari çubukları olmadan tam ekran açılır. -->
+    <link rel="manifest" href="/manifest.json?v=astroia-2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Astroia" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- Bilerek YOK: iOS durum çubuğu stil etiketi (iOS 26'da durum çubuğu sayfa rengini almalı). -->
+
+    <!-- Açılış rengi: kayıtlı tema ve zemin seçimine göre sayfa daha çizilmeden boyanır.
+         Varsayılan tema "sistem" (telefon koyuysa koyu). BG haritası src/theme/tokens.ts içindeki BACKGROUNDS ile aynıdır
+         (src/theme/boot.test.ts bunu denetler). Kayıt anahtarları: astro.theme, astro.bg.dark, astro.bg.light.
+         G-0144: iOS 26 üst şeridi (alın) html/body zemininden okur; bu yüzden zemin yalnız html'e değil CSS değişkeni
+         --app-bg ile html + body + #root'a birlikte yazılır, theme-color da aynı renktir. Sonradan değişimi
+         src/theme/webChrome.ts yapar (aynı mantık). Eski "inci" kimliği "buz"a taşınır. -->
+    <script>
+      (function () {
+        try {
+          var BG = { dark: { amoled: '#000000', obsidyen: '#120A2A', gece: '#16234A', bordo: '#2A0B16' }, light: { toz: '#EFD8DC', lavanta: '#E4DBFD', krem: '#FBF8F3', buz: '#D9E9FA', nar: '#FBE2DC' } };
+          var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+          var p = get('astro.theme');
+          if (p !== 'dark' && p !== 'light' && p !== 'system') p = 'system';
+          var sysDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var dark = p === 'dark' || (p === 'system' && sysDark);
+          var scheme = dark ? 'dark' : 'light';
+          var id = get('astro.bg.' + scheme);
+          if (id === 'inci') id = 'buz';
+          if (!BG[scheme].hasOwnProperty(id)) id = dark ? 'amoled' : 'toz';
+          var bg = BG[scheme][id];
+          var d = document.documentElement;
+          d.style.backgroundColor = bg;
+          d.style.colorScheme = scheme;
+          d.style.setProperty('--app-bg', bg);
+          var paint = function () {
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            var el = metas[0];
+            if (!el) { el = document.createElement('meta'); el.setAttribute('name', 'theme-color'); document.head.appendChild(el); }
+            for (var i = 1; i < metas.length; i++) metas[i].parentNode.removeChild(metas[i]);
+            el.removeAttribute('media');
+            el.setAttribute('content', bg);
+          };
+          paint();
+          document.addEventListener('DOMContentLoaded', paint);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Yakınlaştırma engeli. iOS Safari viewport'taki user-scalable=no'yu yok sayabilir: çimdik (gesture*) olayları
+         ve iki parmaklı dokunuş iptal edilir. Çift dokunma yakınlaştırması touch-action ile kapalıdır. -->
+    <script>
+      (function () {
+        var stop = function (e) { e.preventDefault(); };
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+          document.addEventListener(n, stop, { passive: false });
+        });
+        document.addEventListener('touchstart', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+        document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+      })();
+    </script>
+
+    <!-- react-native-web önerilen sıfırlama; ek olarak: kaydırma/sıçrama ve dokunma vurgusu kapalı. -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      /* Yakınlaştırma kapalı: yalnız kaydırma (pan) serbest; çimdik ve çift dokunma yakınlaştırması yok.
+         !important: react-native-web'in düğmelere verdiği "manipulation" (çimdiğe izin verir) bunu ezmesin. */
+      *,
+      *::before,
+      *::after {
+        touch-action: pan-x pan-y !important;
+      }
+      /* Yedek açılış rengi (açık, Toz pembe); yukarıdaki betik --app-bg ve satır içi stille ezer. html, body ve #root aynı renk:
+         iOS 26 üst şeridi bunlardan okur (saydam body koyu sistem rengine düşebiliyordu). */
+      html,
+      body,
+      #root {
+        background-color: var(--app-bg, #EFD8DC);
+      }
+      body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Dört kenara yapışık: 100vh yerine görünür alanı izler (Safari araç çubukları, standalone). */
+      #root {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        flex: 1;
+      }
+      /* Görünüm ayarı (tema, zemin, vurgu, köşe) değişince renkler yumuşakça geçer; ThemeProvider geçici olarak
+         theme-anim sınıfını ekler. "Hareketi azalt"ta geçiş yok. */
+      html.theme-anim,
+      html.theme-anim *,
+      html.theme-anim *::before,
+      html.theme-anim *::after {
+        transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, fill 220ms ease, stroke 220ms ease, box-shadow 220ms ease !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.theme-anim,
+        html.theme-anim *,
+        html.theme-anim *::before,
+        html.theme-anim *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  <meta name="theme-color" content="#E4DBFD">
+<link rel="icon" href="/favicon.ico"/></head>
+
+  <body>
+    <noscript>Astroia'yı kullanmak için JavaScript'i açman gerekir.</noscript>
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-b5f175dcf9cb4ca3d6fdb1f9835404ed.js" defer></script><script src="/_expo/static/js/web/entry-248e6ed960004a7ed3ef2d2eeff1f858.js" defer></script>
+</body>
+</html>

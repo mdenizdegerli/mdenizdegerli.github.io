@@ -1,0 +1,12 @@
+# Astroia: yalnız tanıtım ve yasal sayfalar dizine eklenir (liste: src/lib/robots.ts ACIK_YOLLAR).
+User-agent: *
+Allow: /$
+Allow: /giris
+Allow: /kayit
+Allow: /gizlilik
+Allow: /kosullar
+Allow: /lisanslar
+Allow: /hesap-silme
+Disallow: /
+
+Sitemap: https://astroloji-orcin.vercel.app/sitemap.xml
