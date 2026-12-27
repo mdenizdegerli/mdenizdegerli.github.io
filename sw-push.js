@@ -1,7 +1,9 @@
 // Astroia web push servis çalışanı (G-0340). Yalnız `webPush` bayrağı açıkken ve kullanıcı bildirimi AÇ dediğinde kaydedilir
-// (src/features/bildirimler/webPush.ts). Önbellek/çevrimdışı işi YAPMAZ: yalnız push ve bildirime dokunma.
+// (src/features/bildirimler/webPush.ts) ve her web açılışında çevrimdışı kabuk için (src/lib/kabukKaydi.ts).
+// Bu dosya yalnız push ve bildirime dokunma işini yapar; çevrimdışı kabuk sw-onbellek.js'tedir (G-0920).
 // Yük (sunucu mantik.ts yukOlustur): { baslik, govde, url, etiket }. Yol yalnız uygulama içi ("/..." ) olabilir.
 'use strict';
+importScripts('/sw-onbellek.js');
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (olay) => { olay.waitUntil(self.clients.claim()); });

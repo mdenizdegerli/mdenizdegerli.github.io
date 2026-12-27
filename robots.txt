@@ -7,6 +7,7 @@ Allow: /gizlilik
 Allow: /kosullar
 Allow: /lisanslar
 Allow: /hesap-silme
+Allow: /destek
 Disallow: /
 
 Sitemap: https://astroloji-orcin.vercel.app/sitemap.xml
